@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# CognaBite AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**B2B Cognitive AI layer for multi-channel restaurant operations.**
 
-Currently, two official plugins are available:
+CognaBite AI is a "Smart Brain" that sits on top of a restaurant's existing ordering stack
+(Swiggy, Zomato, ONDC, direct website) and runs autonomous AI agents to protect margins,
+optimize promotions, react to customer reviews in real time, and launch ghost-kitchen
+sub-brands — without replacing any existing tools.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository is the **front-end** of the operator dashboard, built for restaurants in
+**Chennai** with all pricing in **INR (₹)**. It ships with realistic mock data and a polished,
+fully responsive UI in both **light and dark** themes.
 
-## React Compiler
+🔗 **Live demo:** https://gauthiii.github.io/cognaBite/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## What's inside
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Four autonomous AI agents:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **AI Price Watcher** — hyper-local competitor price scraping, stockout detection, and
+  auto price suggestions you can accept/reject.
+- **Promo Optimizer** — A/B tests promotions and tracks net-of-commission profit, auto-pausing
+  campaigns that run at a loss.
+- **Review Analyzer** — parses reviews with LLMs in near real-time and pushes high-priority
+  kitchen alerts (e.g. "container leaked", "food cold").
+- **Ghost Kitchen Deployer** — launch serverless virtual sub-brands from one kitchen with
+  shared inventory and zero extra subscriptions.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Plus full operations screens: Dashboard, Orders, Menu, Revenue (Share-of-Value model),
+Analytics, Alerts, Settings, Login, and an onboarding wizard — 13 screens in total.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech stack
+
+- [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) build tooling
+- [Tailwind CSS](https://tailwindcss.com/) with light/dark theming via CSS variables
+- [React Router](https://reactrouter.com/) (HashRouter) for navigation
+- [Recharts](https://recharts.org/) for charts
+- [lucide-react](https://lucide.dev/) icons
+
+> Front-end only — all data is mock data and all interactions mutate local React state.
+> There is no backend.
+
+## Running locally
+
+**Prerequisites:** [Node.js](https://nodejs.org/) 18+ and npm.
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/gauthiii/cognaBite.git
+cd cognaBite
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open the URL printed in the terminal (default **http://localhost:5173**).
+Sign in with the pre-filled credentials to enter the dashboard, and use the sun/moon
+icon in the top bar to toggle light/dark themes.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Other scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build     # type-check and build for production (output in dist/)
+npm run preview   # preview the production build locally
+npm run lint      # run ESLint
 ```
+
+## Deployment
+
+The app auto-deploys to **GitHub Pages** on every push to `main` via the workflow in
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+
+Because it's served from a project path, [vite.config.ts](vite.config.ts) sets
+`base: '/cognaBite/'` and the app uses `HashRouter` so deep links and refreshes work without
+404s. In the repo settings, **Pages → Source** must be set to **GitHub Actions**.
