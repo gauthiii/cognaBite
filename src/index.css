@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme (default) */
+  --surface: 247 248 251;     /* page bg */
+  --surface-2: 255 255 255;   /* cards */
+  --surface-3: 241 244 249;   /* subtle blocks */
+  --ink: 17 24 39;
+  --ink-soft: 71 85 105;
+  --ink-mute: 148 163 184;
+  --line: 226 232 240;
+}
+
+.dark {
+  --surface: 9 13 22;
+  --surface-2: 18 24 38;
+  --surface-3: 28 36 54;
+  --ink: 237 242 250;
+  --ink-soft: 168 181 201;
+  --ink-mute: 110 124 148;
+  --line: 38 48 68;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-surface text-ink font-sans;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-line rounded-full; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .brand-grad {
+    background-image: linear-gradient(135deg, #fb923c 0%, #f97316 45%, #f43f6e 100%);
+  }
+  .brand-grad-hero {
+    background-image: linear-gradient(150deg, #c2410c 0%, #f97316 40%, #fb923c 65%, #f43f6e 100%);
+  }
+  .card {
+    @apply bg-surface-2 border border-line rounded-2xl shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-ink-soft hover:bg-surface-3;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface-3 hover:text-ink transition-colors;
+  }
+  .nav-link-active {
+    @apply bg-accent-600/10 text-accent-700 dark:text-accent-400 hover:bg-accent-600/15;
+  }
+}
